@@ -26,7 +26,7 @@ $ nano hello.asm
 
 Tulislah kode dibawah ini
 
-```asm
+```nasm
 [section .rodata]
         msg db `Hello, world!\n\0`
 
@@ -44,6 +44,7 @@ _start:
         mov rdi, 0
         syscall
 ```
+
 ![gambar](https://user-images.githubusercontent.com/86765295/180227237-52e68366-c459-411b-a2ac-19f64c90fff2.png)
 
 
@@ -198,7 +199,7 @@ Berarti `msg` merupakan array of `char` / `byte`.
 
 Jadi 
 
-```asm
+```nasm
 msg db `Hello, world!\n\0`
 ```
 
@@ -280,6 +281,7 @@ Prototipe **sys_write** adalah sebagai berikut
 ```c
 write(int fd, const void *buf, size_t count);
 ```
+
 |  syscall  | rax | rdi | rsi |  rdx  | r10 | r8 | r9 |
 | --------- | --- | --- | --- | ---- | ---- | --- | -- |
 | write |  1  | fd  | buf | count |  -  |  - |  - |
@@ -288,9 +290,10 @@ write(int fd, const void *buf, size_t count);
 
 <br/>
 
-```c
+```nasm
 mov rax, 1
-``` 
+```
+
 `rax = 1`
 
 Memasukkan nilai 1 ke dalam **rax**.
@@ -303,8 +306,7 @@ Sekarang, register **rax** sudah terisi dengan nilai 1
 
 <br/>
 
-###
-```asm
+```nasm
 mov rdi, 1
 ```
 
@@ -330,27 +332,27 @@ Ketiga stream tadi memilki nomor file descriptor yang tetap.
 
 Berikut adalah tabel 3 standard streams dan nomornya.
 
-   | fd | value |
-   | ---| ------ |
-   | stdin | 0 |
-   | stdout | 1 |
-   | stderr | 2|
-   
- `<unistd.h>` memilki tiga macro yang mendefinisikan nomor ketiga standard stream.
- 
- ```c
- #define STDIN_FILENO 0
- #define STDOUT_FILENO 1
- #define STDERR_FILENO 2
- ```
- - https://en.wikipedia.org/wiki/File_descriptor
+| fd | value |
+| --- | ----- |
+| stdin | 0 |
+| stdout | 1 |
+| stderr | 2 |
+
+`<unistd.h>` memilki tiga macro yang mendefinisikan nomor ketiga standard stream.
+
+```c
+#define STDIN_FILENO 0
+#define STDOUT_FILENO 1
+#define STDERR_FILENO 2
+```
+
+- https://en.wikipedia.org/wiki/File_descriptor
 
 <br/>
 
-###
-```asm
+```nasm
 mov rsi, msg
-``` 
+```
 
 `rsi = msg` Mengisi **rsi** dengan nilai **msg**.
 
@@ -360,11 +362,11 @@ Jadi sekarang register **rsi** berisi nilai alamat dari string **msg**
 
 <br/>
 
-###
-```asm
+```nasm
 mov rdx, 14
 ```
-`rdx = 14` 
+
+`rdx = 14`
 
 Mengisi **rdx** dengan nilai 14.
 
@@ -398,12 +400,14 @@ _exit(int status)
 | sys_exit |  60 | status |  -  |  -  |  -  |  - |  - |
 
 > Referensi : man 2 exit
+
 <br/>
 
-```asm
+```nasm
 mov rax, 60
 ```
-`rax = 60` 
+
+`rax = 60`
 
 Mengisi **rax** dengan nilai 60.
 
@@ -411,11 +415,11 @@ Nomor syscall untuk **sys_exit** adalah 60.
 
 <br/>
 
-###
-```asm
+```nasm
 mov rdi, 0
 ```
-`rdi = 0` 
+
+`rdi = 0`
 
 Mengisi register **rdi**  dengan nilai 0.
 
@@ -457,7 +461,7 @@ int main(void)
 }
 ```
 
-Simpan file dengan nama `main.s` .
+Simpan file dengan nama `main.c`.
 Compile dengan perintah di bawah ini.
 
 `$ cc main.c -O2 -S -masm=intel -fno-pie`

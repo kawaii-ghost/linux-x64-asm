@@ -261,7 +261,7 @@ ketika memindahkan nilai antar register yang berbeda ukuran menggunakan `movsx` 
 
 Contoh
 
-```asm
+```nasm
 mov al, 255
 movzx cx, dl
 ```

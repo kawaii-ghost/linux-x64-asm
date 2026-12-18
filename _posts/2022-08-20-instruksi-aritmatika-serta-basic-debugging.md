@@ -13,6 +13,7 @@ Jadi aritmatika dalam assembly adalah sebuah instruksi yang di eksekusi melalui 
 
 ### Tipe Aritmatika
 Berikut merupakan jenis-jenis aritmatika yang bisa kita gunakan di assembly.
+
 | Tipe Aritmatika | Assembly | Notation |
 | --------------- | -------- |----------|
 | `Addition`      | **add**  | **+**    |
@@ -29,12 +30,12 @@ Default ukuran semua operasi di atas adalah 32 bit.
 ### Addition/Substraction
 Addition di assembly mengambil 2 input dan menggabungkannya menjadi satu. Sedangkan substraction mengurangi input pertama dengan input kedua. Bedanya disini kita memiliki source dan destination, dimana source ini akan ditambahkan pada destination address yang dituju.
 
-```asm
+```nasm
 add <dest>, <src>
 sub <dest>, <src>
 ```
 contoh:
-```asm
+```nasm
 xor eax, eax    ; eax = 0
 add eax, 100    ; eax += 100
 sub eax, 10     ; eax -= 10
@@ -45,7 +46,7 @@ Instruksi diatas akan mengubah __eax__ menjadi 90.
 
 Ada dua macam instruksi, `mul` untuk unsigned dan `imul` untuk signed.
 
-```asm
+```nasm
 mul/imul <src>
 ```
 Untuk ukuran operan:
@@ -65,7 +66,7 @@ Untuk ukuran operan:
 
 contoh:
 
-```asm
+```nasm
 mov eax, 2      ; eax = 2
 mov edi, 4      ; edi = 4
 imul edi        ; edx:eax = eax * edi
@@ -76,7 +77,7 @@ Maka nilai __eax__ akan menjadi 8, dan nilai __edx__ menjadi 0.
 
 Seperti perkalian, `idiv` untuk signed dan `div` untuk unsigned.
 
-```asm
+```nasm
 div/idiv <src>
 ```
 
@@ -90,8 +91,8 @@ Untuk ukuran sumber:
 <br/>
 
 | Ukuran | Numerator | Hasil | Sisa |
-----------------|-----------|-------|------|
-|     8 bit     |     `ax`    |  `al`   |  `ah`  |
+| ------ | --------- | ----- | ---- |
+| 8 bit | `ax` | `al` | `ah` |
 | 16 bit | `dx:ax` | `ax` | `dx` |
 | 32 bit | `edx:eax` | `eax` | `edx` |
 | 64 bit | `rdx:rax` | `rax` | `rdx` |
@@ -112,7 +113,7 @@ Serta `idiv`, nilai `ax`, `eax`, atau `rax` harus dibikin sign-extend ke dalam g
 
 contoh:
 
-```asm
+```nasm
 mov eax, 100    ; eax = 100
 cdq             ; edx:eax = (signed)eax
 mov edi, 10     ; edi = 10
@@ -122,7 +123,7 @@ idiv edi        ; edx = edx:eax % edi
 Nilai `eax` adalah 10, dan `edx` adalah 0.
 
 
-```asm
+```nasm
 xor edx, edx    ; edx = 0
 mov eax, 4      ; eax = 4
 mov edi, 10     ; edi = 10
@@ -134,20 +135,20 @@ Maka nilai `eax` akan menjadi 0, dan nilai `edx` menjadi 4.
 ### Increment/Decrement
 Increment dalam assembly berfungsi untuk menambah nilai dari destinasi sebanyak 1. Sedangkan decrement mengurangi nilai dari destinasi sebanyak 1.
 
-```asm
+```nasm
 inc <dest>
 dec <dest>
 ```
 
 contoh:
 
-```asm
+```nasm
 xor eax, eax  ; eax = 0
 inc eax       ; eax += 1
 inc eax       ; eax += 1
 ```
 Maka hasilnya adalah 2.
-```asm
+```nasm
 mov eax, 10 ; eax = 10
 dec eax     ; eax -= 1
 dec eax     ; eax -= 1
@@ -159,6 +160,7 @@ maka hasilnya adalah 8.
 
 ## Debugging di GDB
 ### Basic Command
+
 | Perintah        | Fungsi   | Penggunaan |
 | --------------- | -------- | ---------- |
 | `help`          | **Menampilkan opsi pada suatu perintah**| **help \<argument(optional)>** |
@@ -174,7 +176,7 @@ maka hasilnya adalah 8.
 Example:
 ### Men-disassamble dan menganalisis instruksi yang sedang dieksekusi
 Kita akan menggunakan instruksi dibawah, sebagai uji coba.
-```asm
+```nasm
 section .text
         global _start
 _start:
@@ -225,7 +227,7 @@ output:
 Bisa dilihat diatas, saat kita men-disassemble symbol `_start`, anak panah menuju ke instruki ke-3, yang artinya instruksi ke-2 telah selesai di eksekusi, dan alhasil menambahkan 0xa atau 10 ke rax.
 
 ### Membuat script automasi yang berjalan saat menginjak breakpoint.
-```asm
+```nasm
 section .text
         global _start
 _start:
@@ -243,9 +245,11 @@ exit:
 - Pertama kita set dulu breakpointnya, contoh:
 
 ![image](https://user-images.githubusercontent.com/92920739/186538139-e332986c-70bc-4ac4-9e12-755a2e906311.png)
+
 > Disini saya menyetel breakpoint pada symbol `_start` instruksi pertama, kedua, dan ketiga. Untuk mendapatkan address dari suatu instruksi, kalian bisa menggunakan `disass`.
 
 - Lalu ketikkan perintah `commands`, dan tentukan breakpoint mana saja yang mau kita buat skrip automasi.
+
 > Note: Untuk melihat list breakpoint kalian bisa menggunakan perintah `info breakpoints`
 > ![image](https://user-images.githubusercontent.com/92920739/186538403-9353a00d-96a9-4d48-8871-76300ebaa466.png)
 

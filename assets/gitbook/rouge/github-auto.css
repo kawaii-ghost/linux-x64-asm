@@ -1,0 +1,110 @@
+/*
+ * GitHub syntax highlighting untuk Rouge.
+ * Warna diambil dari GitHub Primer ("prettylights"):
+ *   Light: GitHub Light  |  Dark: GitHub Dark
+ * Otomatis ikut setting sistem (prefers-color-scheme).
+ */
+
+:root {
+  --hl-bg: #f6f8fa;
+  --hl-border: #d1d9e0;
+  --hl-text: #1f2328;
+  --hl-comment: #59636e;
+  --hl-keyword: #cf222e;
+  --hl-constant: #0550ae;
+  --hl-entity: #8250df;
+  --hl-string: #0a3069;
+  --hl-variable: #953800;
+  --hl-tag: #116329;
+  --hl-added: #116329;
+  --hl-added-bg: #dafbe1;
+  --hl-deleted: #82071e;
+  --hl-deleted-bg: #ffebe9;
+  --hl-invalid: #82071e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hl-bg: #151b23;
+    --hl-border: #3d444d;
+    --hl-text: #f0f6fc;
+    --hl-comment: #9198a1;
+    --hl-keyword: #ff7b72;
+    --hl-constant: #79c0ff;
+    --hl-entity: #d2a8ff;
+    --hl-string: #a5d6ff;
+    --hl-variable: #ffa657;
+    --hl-tag: #7ee787;
+    --hl-added: #aff5b4;
+    --hl-added-bg: #033a16;
+    --hl-deleted: #ffdcd7;
+    --hl-deleted-bg: #67060c;
+    --hl-invalid: #ffa198;
+  }
+}
+
+/* Blok kode */
+.markdown-section pre,
+.markdown-section pre.highlight {
+  background: var(--hl-bg);
+  border: 1px solid var(--hl-border);
+  border-radius: 6px;
+}
+
+.highlight,
+.highlight pre,
+.highlight code {
+  color: var(--hl-text);
+  background: transparent;
+}
+
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+
+/* Komentar */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch,
+.highlight .cd, .highlight .cs, .highlight .cpf { color: var(--hl-comment); }
+.highlight .cp { color: var(--hl-keyword); }
+
+/* Keyword / instruksi (mov, syscall, section, global, ...) */
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp,
+.highlight .kr, .highlight .kv, .highlight .kt { color: var(--hl-keyword); }
+.highlight .kc { color: var(--hl-constant); }
+
+/* Operator */
+.highlight .o, .highlight .ow { color: var(--hl-keyword); }
+
+/* Nama */
+.highlight .n, .highlight .nx, .highlight .py,
+.highlight .p, .highlight .pi { color: var(--hl-text); }
+.highlight .nb, .highlight .bp, .highlight .no,
+.highlight .na, .highlight .ss { color: var(--hl-constant); } /* register: rax, rdi, ... */
+.highlight .nl, .highlight .nf, .highlight .fm,
+.highlight .nc, .highlight .ne, .highlight .nd { color: var(--hl-entity); } /* label: _start, ... */
+.highlight .nn { color: var(--hl-text); }
+.highlight .nt { color: var(--hl-tag); }
+.highlight .nv, .highlight .vc, .highlight .vg,
+.highlight .vi, .highlight .vm { color: var(--hl-variable); }
+
+/* Angka */
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .il, .highlight .mo, .highlight .mx { color: var(--hl-constant); }
+
+/* String */
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc,
+.highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh,
+.highlight .s1, .highlight .sx, .highlight .si { color: var(--hl-string); }
+.highlight .se { color: var(--hl-constant); }
+.highlight .sr { color: var(--hl-tag); }
+
+/* Generic (diff, output shell, dll.) */
+.highlight .gd { color: var(--hl-deleted); background: var(--hl-deleted-bg); }
+.highlight .gi { color: var(--hl-added); background: var(--hl-added-bg); }
+.highlight .gh, .highlight .gu { color: var(--hl-constant); font-weight: bold; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: bold; }
+.highlight .gr, .highlight .gt { color: var(--hl-invalid); }
+.highlight .gp, .highlight .go { color: var(--hl-comment); }
+
+.highlight .err { color: var(--hl-invalid); }
+.highlight .w { color: var(--hl-comment); }

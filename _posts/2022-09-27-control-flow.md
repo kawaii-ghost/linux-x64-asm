@@ -15,7 +15,7 @@ Register tersebut memuat nilai alamat instruksi yang akan dijalankan nantinya.
 
 CPU berpatokan pada `RIP` untuk mengetahui alamat yang akan dieksekusinya.
 
-```asm
+```nasm
 main:
         xor edi, edi    ; rip
         mov esi, 15    ; rip + 1
@@ -42,7 +42,7 @@ end:
 
 Di dalam bahasa assembly
 
-```asm
+```nasm
 _start:
         jmp end
 end:
@@ -80,8 +80,8 @@ Jika tidak maka _Zero Flag_ akan bernilai 0.
 
 Control-Flow dengan nilai **ZF** sama dengan 0 akan dieksekusi dengan instruksi `JNE` (Jump if Not Equal).
 
-```asm
-section .rdata
+```nasm
+section .rodata
         szBerhasil db `RBX == 0\n\0`
         nLenBer equ $-szBerhasil
         szGagal db `RBX != 0\n\0`
@@ -100,12 +100,12 @@ _start:
         jne false
 true:
         mov esi, szBerhasil
-        mov edx, nLenBer
+        mov edx, nLenBer - 1 ; kurangi 1 agar karakter NULL (\0) tidak ikut ditulis
         syscall
         jmp exit
 false:
         mov esi, szGagal
-        mov edx, nLenGal
+        mov edx, nLenGal - 1
         syscall
         jmp exit
 exit:
@@ -129,7 +129,7 @@ Contoh kasus
 
 ```c
 static char szText[] = "I like you!\n";
-for (int i = 0; i < 143; i++)
+for (int i = 0; i < 9; i++)
         write(STDOUT_FILENO, szText, sizeof(szText) - 1);
 ```
 
@@ -137,7 +137,7 @@ Itu akan berubah menjadi
 
 ```c
 static char szText[] = "I like you!\n";
-int i = 0; 
+int i = 0;
 while (i < 9) {
         write(STDOUT_FILENO, szText, sizeof(szText) - 1);
         i++;
@@ -159,7 +159,7 @@ loop:
 
  > Note : Disarankan untuk memakai non-volatile register agar nilai di dalam register terjamin tidak berubah setelah pemanggilan fungsi
 
-```asm
+```nasm
 _start:
         push rbx
         xor ebx, ebx
@@ -167,7 +167,7 @@ loop:
         mov eax, 1
         mov edi, 1
         mov esi, szText
-        mov edx, 35
+        mov edx, 12 ; panjang "I like you!\n" (sizeof(szText) - 1)
         syscall
 
         add ebx, 1

@@ -1,8 +1,3 @@
-# WARNING! UNMAINTANED SORRY
-Teman-teman bisa membaca tutorial yang kami tulis di direktori [_posts](https://github.com/kawaii-ghost/linux-x64-asm/_posts) secara manual. Untuk sekarang, gh pages kami tarik.
-
-Mohon maaf atas ketidaknyamanannya.
-
 # Tutorial Assembly Linux untuk arsitektur amd64
 <img width="960" height="1113" alt="image" src="https://github.com/user-attachments/assets/93c092b1-e5a7-44d8-a532-f2919cdf85ac" />
 

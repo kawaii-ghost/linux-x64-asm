@@ -34,11 +34,9 @@ Parameter syscall `read()` kurang lebih sama seperti syscall `write()`.
 
 | SYSCALL | RAX | RDI | RSI | RDX | R10 | R8 | R9 |
 | ------- | --- | --- | --- | --- | --- | -- | -- |
+| read    |  0  | fd  | buf | count | - | - | - |
 
-| read   |  0  | fd  | addr | buf | --- | -- | -- |
-
-
-```asm                           
+```nasm
 [section .bss]
         text resb 5
         ; Alokasi memori statis sebanyak 5 bytes
@@ -54,7 +52,7 @@ _start:
 
         mov edi, 1
         mov esi, text
-        mov rdx, rax ; return value dari write() dipakai sebagai count
+        mov rdx, rax ; return value dari read() dipakai sebagai count
         mov eax, 1
         syscall
 

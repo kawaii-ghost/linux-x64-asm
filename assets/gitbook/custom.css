@@ -334,13 +334,13 @@ pre:has(code.language-mermaid[data-processed="true"]) {
 
   /* Code block */
   .book-body pre {
-    background: #181825 !important;
-    border: 1px solid #313244 !important;
+    background: var(--hl-bg) !important;
+    border: 1px solid var(--hl-border) !important;
   }
 
   .book-body pre code {
     background: transparent !important;
-    color: #cdd6f4 !important;
+    color: var(--hl-text) !important;
   }
 
   /* Navbar atas */
